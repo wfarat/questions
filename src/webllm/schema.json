@@ -1,0 +1,46 @@
+{
+  "1": {
+    "type": "object",
+    "properties": {
+      "question": {
+        "type": "string",
+        "description": "Exactly one sentence"
+      },
+      "text": {
+        "type": "string",
+        "description": "One or MAXIMUM two paragraphs of contextual story.",
+        "maxLen": 500
+      },
+      "options": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "At least two options.",
+        "minLen": 2
+      }
+    },
+    "required": [
+      "options",
+      "question",
+      "text"
+    ]
+  },
+  "2": {
+    "type": "object",
+    "properties": {
+      "question": {
+        "type": "string",
+        "description": "Exactly one sentence"
+      },
+      "text": {
+        "type": "string",
+        "description": "One or MAXIMUM two paragraphs of contextual story.",
+        "maxLen": 500      }
+    },
+    "required": [
+      "question",
+      "text"
+    ]
+  }
+}

@@ -1,0 +1,49 @@
+
+<div class="container my-4">
+
+  <h2 class="mb-4">Questions</h2>
+
+  @if (loading()) {
+    <div class="text-center my-5">
+      <div class="spinner-border" role="status"></div>
+      <p class="mt-2">Loading questions...</p>
+    </div>
+  }
+
+  @if (error) {
+    <div class="alert alert-danger">
+      {{ error }}
+    </div>
+  }
+
+  @if (!loading() && questions.length > 0) {
+    <div class="list-group">
+      @for (question of questions; track question.id) {
+        <button
+          type="button"
+          class="list-group-item list-group-item-action"
+          [class]="question.isAnswered ? 'bg-success-subtle' : 'bg-white'"
+          (click)="openQuestion(question)"
+        >
+          <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ question.question }}</h5>
+            <small class="text-muted text-uppercase">
+              {{ question.questionType }}
+            </small>
+          </div>
+
+          <p class="mb-1 text-muted">
+            {{ question.text | slice:0:140 }}{{ question.text.length > 140 ? '...' : '' }}
+          </p>
+        </button>
+      }
+    </div>
+  }
+
+  @if (!loading() && questions.length === 0) {
+    <div class="alert alert-secondary text-center">
+      No questions available.
+    </div>
+  }
+
+</div>

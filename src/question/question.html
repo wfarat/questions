@@ -1,0 +1,120 @@
+<div class="container mt-5">
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <h4 class="card-title mb-4">Create a Question</h4>
+
+      <!-- Question Type -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Question Type</label>
+
+        @for (type of questionTypes; track type) {
+          <div class="form-check">
+            <input
+              class="form-check-input"
+              type="radio"
+              name="questionType"
+              [value]="type"
+              [formControl]="questionTypeControl"
+            />
+            <label class="form-check-label text-capitalize">
+              {{ type.replace('-', ' ') }}
+            </label>
+          </div>
+        }
+      </div>
+
+      <!-- Length -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Question Length</label>
+
+        <select
+          class="form-select"
+          [formControl]="lengthControl"
+        >
+          <option value="" disabled>Select length</option>
+          @for (len of lengths; track len) {
+            <option [value]="len">{{ len | titlecase }}</option>
+          }
+        </select>
+      </div>
+
+      <!-- Complexity -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Complexity Level</label>
+
+        <div class="btn-group w-100" role="group">
+          @for (level of complexityLevels; track level) {
+            <input
+              type="radio"
+              class="btn-check"
+              [id]="level"
+              [value]="level"
+              [formControl]="complexityControl"
+            />
+            <label
+              class="btn btn-outline-secondary"
+              [for]="level"
+            >
+              {{ level | titlecase }}
+            </label>
+          }
+        </div>
+      </div>
+
+      <!-- Topic -->
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Topic (optional)</label>
+        <input
+          type="text"
+          class="form-control"
+          placeholder="e.g. AI, freedom, justice, identity"
+          [formControl]="topicControl"
+        />
+      </div>
+
+      <!-- Start -->
+      <button
+        class="btn btn-primary w-100"
+        [disabled]="formInvalid"
+        (click)="start()"
+      >
+        Generate Question
+      </button>
+     @if (progress() > 0 && progress() < 1) {
+      <div class="progress">
+        <div
+          class="progress-bar"
+          role="progressbar"
+          [style.width.%]="progress()*100"
+          aria-valuenow="progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          {{ progress()*100 }}%
+        </div>
+      </div>
+       }
+      @let q = question();
+      @if (q) {
+        <div class="card shadow-sm">
+          <div class="card-body">
+
+            <h5 class="mb-3">{{ q.question }}</h5>
+            <p class="mb-4">{{ q.text }}</p>
+            @if (q.options && q.options.length > 0) {
+              <h6 class="mb-3">Options</h6>
+              <ul class="list-unstyled mb-0">
+                @for (opt of q.options; track opt) {
+                  <li>{{ opt }}</li>
+                }
+              </ul>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+</div>

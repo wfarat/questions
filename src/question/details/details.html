@@ -1,0 +1,63 @@
+@let q = question();
+@if (q) {
+  <div class="card shadow-sm">
+    <div class="card-body">
+
+      <h5 class="mb-3">{{ q.question }}</h5>
+      <p class="mb-4">{{ q.text }}</p>
+
+      <!-- SHOW ANSWERS -->
+      @if (q.isAnswered) {
+
+        <h6 class="mb-3">Answers</h6>
+
+        @if (answers().length === 0) {
+          <p class="text-muted">No answers yet.</p>
+        } @else {
+          @for (ans of answers(); track ans.createdAt) {
+            <div class="border rounded p-3 mb-2">
+              <p class="mb-1">{{ ans.answer }}</p>
+              <small class="text-muted">
+                — {{ ans.userName }}
+              </small>
+            </div>
+          }
+        }
+
+      } @else {
+
+        <!-- OPEN ENDED -->
+        @if (q.questionType === 'open-ended') {
+          <textarea
+            class="form-control"
+            rows="4"
+            placeholder="Your answer..."
+            [formControl]="answerControl">
+          </textarea>
+      }
+        @else {
+          @for (opt of q.options; track opt) {
+            <div class="form-check mb-2">
+              <input
+                class="form-check-input"
+                type="radio"
+                [value]="opt"
+                [formControl]="answerControl"
+              />
+              <label class="form-check-label">{{ opt }}</label>
+            </div>
+          }
+        }
+
+        <button
+          class="btn btn-success mt-3 w-100"
+          [disabled]="answerControl.invalid"
+          (click)="submitAnswer()">
+          Submit Answer
+        </button>
+
+      }
+
+    </div>
+  </div>
+}
